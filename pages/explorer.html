@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>Destination Explorer - TravelNest</title>
+    <meta
+      name="description"
+      content="Search and filter beautiful global travel destinations, view costs, local recipes, and holiday workouts."
+    />
+    <meta
+      name="keywords"
+      content="destinations, travel search, travel guide, travel explorer"
+    />
+    <meta name="author" content="COMP40053 Student" />
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/icons/logo.png" />
+
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#0284c7" />
+
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="../css/explorer.css" />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header class="header">
+      <div class="container navbar">
+        <a href="../index.html" class="navbar-brand" id="nav-brand-logo">
+          <img
+            src="../assets/icons/logo.png"
+            alt="TravelNest Logo"
+            class="navbar-logo"
+          />
+          <span class="navbar-title">TravelNest</span>
+        </a>
+
+        <!-- Hamburger Menu Trigger -->
+        <button
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          id="burger-btn"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav class="navbar-menu" id="nav-menu">
+          <a href="../index.html" class="navbar-item">Home</a>
+          <a href="./explorer.html" class="navbar-item">Explorer</a>
+          <a href="./budget.html" class="navbar-item">Budget Planner</a>
+          <a href="./generator.html" class="navbar-item">Trip Generator</a>
+          <a href="./mood.html" class="navbar-item">Travel Mood</a>
+          <a href="./feedback.html" class="navbar-item">Feedback & Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content">
+      <section class="section">
+        <div class="container">
+          <div class="section-title-wrap reveal">
+            <span class="section-subtitle">Global Directory</span>
+            <h1 class="section-title">Destination Explorer</h1>
+          </div>
+
+          <!-- Filter and Search Interface -->
+          <div class="filter-container">
+            <div class="search-row">
+              <div class="search-input-wrapper">
+                <span class="search-emoji" style="display:flex;align-items:center;">
+                  <img src="../assets/icons/search-icon.png" alt="Search Icon" style="width:16px;height:16px;object-fit:contain;">
+                </span>
+                <input
+                  type="text"
+                  id="search-name"
+                  class="form-input"
+                  placeholder="Search destinations by name or country..."
+                />
+              </div>
+
+              <div>
+                <select id="select-type" class="form-select">
+                  <option value="all">All Experiences</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="relaxation">Relaxation</option>
+                  <option value="cultural">Cultural</option>
+                  <option value="nature">Nature</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Continent Pill Filters -->
+            <div class="filter-pills" id="continent-pills">
+              <button class="pill is-active" data-continent="all">
+                All Continents
+              </button>
+              <button class="pill" data-continent="Asia">Asia</button>
+              <button class="pill" data-continent="Europe">Europe</button>
+              <button class="pill" data-continent="Africa">Africa</button>
+              <button class="pill" data-continent="North America">
+                North America
+              </button>
+              <button class="pill" data-continent="South America">
+                South America
+              </button>
+              <button class="pill" data-continent="Oceania">Oceania</button>
+            </div>
+          </div>
+
+          <!-- Destination Grid -->
+          <div class="explorer-grid" id="explorer-grid">
+<div class="dest-card" data-continent="Asia" data-type="cultural" data-name="kyoto" data-country="japan" data-id="kyoto-japan">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/kyoto.jpg" alt="Kyoto" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Asia</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Kyoto, Japan</h3>
+    <p class="dest-card-desc">Kyoto, once the capital of Japan, is a city on the island of Honshu. It's famous for its thousands of classical Buddhist temples, as well as gardens, imperial palaces, Shinto shrines and traditional wooden houses.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Asia" data-type="relaxation" data-name="bali" data-country="indonesia" data-id="bali-indonesia">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/bali.jpg" alt="Bali" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">relaxation</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Asia</span>
+      <span>💰 LOW</span>
+    </div>
+    <h3 class="dest-card-title">Bali, Indonesia</h3>
+    <p class="dest-card-desc">Bali is a province of Indonesia and the westernmost of the Lesser Sunda Islands. East of Java and west of Lombok, the province includes the island of Bali and a few smaller neighbouring islands.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Oceania" data-type="adventure" data-name="queenstown" data-country="new zealand" data-id="queenstown-new-zealand">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/queenstown.jpg" alt="Queenstown" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">adventure</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Oceania</span>
+      <span>💰 HIGH</span>
+    </div>
+    <h3 class="dest-card-title">Queenstown, New Zealand</h3>
+    <p class="dest-card-desc">Queenstown, New Zealand, sits on the shores of the South Island’s Lake Wakatipu, set against the dramatic Southern Alps. Renowned for adventure sports, it’s also a base for exploring the region’s vineyards and historic mining towns.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Europe" data-type="cultural" data-name="rome" data-country="italy" data-id="rome-italy">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/rome.jpg" alt="Rome" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Europe</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Rome, Italy</h3>
+    <p class="dest-card-desc">Rome is the capital city of Italy. It is also the capital of the Lazio region, the center of the Metropolitan City of Rome, and a special comune named Comune di Roma Capitale.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Europe" data-type="nature" data-name="reykjavik" data-country="iceland" data-id="reykjavik-iceland">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/reykjavik.jpg" alt="Reykjavik" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">nature</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Europe</span>
+      <span>💰 HIGH</span>
+    </div>
+    <h3 class="dest-card-title">Reykjavik, Iceland</h3>
+    <p class="dest-card-desc">Reykjavik, on the coast of Iceland, is the country's capital and largest city. It home to the National and Saga museums, tracing Iceland’s Viking history, and the striking concrete Hallgrimskirkja church.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Africa" data-type="adventure" data-name="cape town" data-country="south africa" data-id="cape-town-south-africa">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/capetown.jpg" alt="Cape Town" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">adventure</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Africa</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Cape Town, South Africa</h3>
+    <p class="dest-card-desc">Cape Town is a port city on South Africa’s southwest coast, on a peninsula beneath the imposing Table Mountain. Slowly rotating cable cars climb to the mountain’s flat top, from which there are sweeping views of the city.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Africa" data-type="cultural" data-name="cairo" data-country="egypt" data-id="cairo-egypt">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/cairo.jpg" alt="Cairo" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Africa</span>
+      <span>💰 LOW</span>
+    </div>
+    <h3 class="dest-card-title">Cairo, Egypt</h3>
+    <p class="dest-card-desc">Cairo, Egypt’s dusty, bustling capital, is set on the Nile River. At its heart is Tahrir Square and the vast Egyptian Museum, a trove of antiquities including royal mummies and gilded King Tutankhamun artifacts.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="North America" data-type="cultural" data-name="new york city" data-country="united states" data-id="new-york-city-usa">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/nyc.jpg" alt="New York City" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 North America</span>
+      <span>💰 HIGH</span>
+    </div>
+    <h3 class="dest-card-title">New York City, United States</h3>
+    <p class="dest-card-desc">New York City comprises 5 boroughs sitting where the Hudson River meets the Atlantic Ocean. At its core is Manhattan, a densely populated borough that’s among the world’s major commercial, financial and cultural centers.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="North America" data-type="nature" data-name="banff" data-country="canada" data-id="banff-canada">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/banff.jpg" alt="Banff" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">nature</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 North America</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Banff, Canada</h3>
+    <p class="dest-card-desc">Banff National Park is Canada's oldest national park, established in 1885. Located in the Rocky Mountains, west of Calgary in the province of Alberta, it encompasses mountainous terrain, with glaciers and ice fields.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="South America" data-type="adventure" data-name="rio de janeiro" data-country="brazil" data-id="rio-de-janeiro-brazil">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/rio.jpg" alt="Rio de Janeiro" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">adventure</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 South America</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Rio de Janeiro, Brazil</h3>
+    <p class="dest-card-desc">Rio de Janeiro is a huge seaside city in Brazil, famed for its Copacabana and Ipanema beaches, 38m Christ the Redeemer statue atop Mount Corcovado and for Sugarloaf Mountain, a granite peak.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="South America" data-type="cultural" data-name="machu picchu" data-country="peru" data-id="machu-picchu-peru">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/machupicchu.jpg" alt="Machu Picchu" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 South America</span>
+      <span>💰 MEDIUM</span>
+    </div>
+    <h3 class="dest-card-title">Machu Picchu, Peru</h3>
+    <p class="dest-card-desc">Machu Picchu is an Incan citadel set high in the Andes Mountains in Peru, above the Urubamba River valley. Built in the 15th century and later abandoned, it’s renowned for its sophisticated dry-stone walls.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Oceania" data-type="relaxation" data-name="sydney" data-country="australia" data-id="sydney-australia">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/sydney.jpg" alt="Sydney" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">relaxation</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Oceania</span>
+      <span>💰 HIGH</span>
+    </div>
+    <h3 class="dest-card-title">Sydney, Australia</h3>
+    <p class="dest-card-desc">Sydney, capital of New South Wales and one of Australia's largest cities, is best known for its Sydney Opera House, with a distinctive sail-like design. Darling Harbour and the smaller Circular Quay port are hubs of waterside life.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="Africa" data-type="cultural" data-name="marrakech" data-country="morocco" data-id="marrakech-morocco">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/marrakech.jpg" alt="Marrakech" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">cultural</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 Africa</span>
+      <span>💰 LOW</span>
+    </div>
+    <h3 class="dest-card-title">Marrakech, Morocco</h3>
+    <p class="dest-card-desc">Marrakech, a former imperial city in western Morocco, is a major economic center and home to mosques, palaces and gardens. The medina is a densely packed, walled medieval city dating to the Berber Empire.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+<div class="dest-card" data-continent="North America" data-type="nature" data-name="costa rica (la fortuna)" data-country="costa rica" data-id="costa-rica">
+  <div class="dest-img-box">
+    <img src="../assets/destinations/costarica.jpg" alt="Costa Rica (La Fortuna)" class="dest-card-img" onerror="this.src='../assets/placeholder.jpg'">
+    <span class="dest-type-badge">nature</span>
+  </div>
+  <div class="dest-info">
+    <div class="dest-card-meta">
+      <span>🌍 North America</span>
+      <span>💰 LOW</span>
+    </div>
+    <h3 class="dest-card-title">Costa Rica (La Fortuna), Costa Rica</h3>
+    <p class="dest-card-desc">Costa Rica is a rugged, rainforested Central American country with coastlines on the Caribbean and Pacific. La Fortuna, under the Arenal Volcano, is famous for geothermal hot springs, mist-shrouded canopy walks, and active wildlife.</p>
+    <div class="dest-card-footer"><span>View Details</span><span>→</span></div>
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal" id="details-modal">
+      <div class="modal-content">
+        <div style="position: relative">
+          <img id="modal-img" src="" alt="" class="modal-img" />
+          <button
+            class="modal-close"
+            id="modal-close-btn"
+            style="position:absolute; top:12px; right:12px; background:#fff; width:32px; height:32px; border-radius:50%; border:1px solid #ccc; cursor:pointer; font-size:1.1rem;"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 class="modal-title" id="modal-title">Kyoto, Japan</h2>
+            <div class="dod-meta" id="modal-meta" style="font-size: 0.85rem">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <h3 class="modal-section-title">About Destination</h3>
+          <p
+            id="modal-desc"
+            style="
+              color: var(--text-dark);
+              line-height: 1.7;
+              font-size: 0.95rem;
+            "
+          ></p>
+
+          <h3 class="modal-section-title">Popular Attractions</h3>
+          <ul class="attractions-list" id="modal-attractions">
+            <!-- Rendered by JS -->
+          </ul>
+
+          <h3 class="modal-section-title">Daily Travel Cost Estimation</h3>
+          <div class="table-wrapper">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Accommodation</th>
+                  <th>Food & Drinks</th>
+                  <th>Local Transit</th>
+                  <th>Daily Total</th>
+                </tr>
+              </thead>
+              <tbody id="modal-costs-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Curricular Spec Sections: Recipe and Workout Data -->
+          <div class="spec-grid">
+            <!-- Recipe Card -->
+            <div class="spec-card">
+              <h4 class="spec-card-title">Local Culinary Recipe</h4>
+              <p class="spec-meta" id="modal-recipe-name">
+                Traditional Matcha Dango
+              </p>
+              <p
+                class="spec-text"
+                style="font-style: italic; margin-bottom: 6px"
+              >
+                Difficulty: <span id="modal-recipe-diff"></span> | Prep:
+                <span id="modal-recipe-prep"></span>
+              </p>
+              <p class="spec-text" id="modal-recipe-desc"></p>
+            </div>
+
+            <!-- Workout Card -->
+            <div class="spec-card">
+              <h4 class="spec-card-title">Destination Active Excursion</h4>
+              <p class="spec-meta" id="modal-workout-name">
+                Mountain Pilgrimage Hike
+              </p>
+              <p
+                class="spec-text"
+                style="font-style: italic; margin-bottom: 6px"
+              >
+                Intensity: <span id="modal-workout-intensity"></span> |
+                Calories: ~<span id="modal-workout-calories"></span> kcal
+              </p>
+              <p class="spec-text" id="modal-workout-desc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-logo-desc">
+            <span class="footer-logo">TravelNest</span>
+            <p class="footer-desc">
+              TravelNest is a multi-page web app built for the COMP40053 module assignment.
+              It covers destination exploration, budget planning, trip generation and travel tracking.
+            </p>
+          </div>
+
+          <div class="footer-links-wrap">
+            <h3 class="footer-links-title">Quick Links</h3>
+            <ul class="footer-links-list">
+              <li><a href="../index.html" class="footer-link">Home</a></li>
+              <li>
+                <a href="./explorer.html" class="footer-link"
+                  >Destination Explorer</a
+                >
+              </li>
+              <li>
+                <a href="./budget.html" class="footer-link"
+                  >Trip Budget Planner</a
+                >
+              </li>
+              <li>
+                <a href="./generator.html" class="footer-link"
+                  >Trip Generator</a
+                >
+              </li>
+              <li><a href="./mood.html" class="footer-link">Travel Mood</a></li>
+              <li>
+                <a href="./feedback.html" class="footer-link"
+                  >Feedback Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-newsletter-wrap">
+            <h3 class="footer-links-title">Travel Inspiration</h3>
+            <p class="footer-desc" style="margin-bottom: 8px">
+              Subscribe to receive handpicked travel inspiration and daily spot
+              highlights.
+            </p>
+            <form class="footer-newsletter-form" id="newsletter-form">
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                class="footer-newsletter-input"
+                required
+                id="newsletter-email"
+              />
+              <button type="submit" class="btn btn-primary btn-sm">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 TravelNest. All Rights Reserved. Built for COMP40053
+            Assignment 3.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Javascript imports -->
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/explorer.js"></script>
+  </body>
+</html>

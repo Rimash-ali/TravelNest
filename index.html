@@ -1,0 +1,269 @@
+ <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>TravelNest - Explore Destinations, Plan Budgets & Track Trips</title>
+    <meta
+      name="description"
+      content="Discover stunning travel destinations, calculate budget structures, get random trip recommendations, and organize your dream itinerary in one visual hub."
+    />
+    <meta
+      name="keywords"
+      content="travel, trip planner, travel budget, travel goals, destination search, travel mood"
+    />
+    <meta name="author" content="COMP40053 Student" />
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/icons/logo.png" />
+
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0284c7" />
+
+    <!-- home page specific styles removed -->
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header class="header">
+      <div class="container navbar">
+        <a href="./index.html" class="navbar-brand" id="nav-brand-logo">
+          <img
+            src="./assets/icons/logo.png"
+            alt="TravelNest Logo"
+            class="navbar-logo"
+          />
+          <span class="navbar-title">TravelNest</span>
+        </a>
+
+        <!-- Hamburger Menu Trigger -->
+        <button
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          id="burger-btn"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav class="navbar-menu" id="nav-menu">
+          <a href="./index.html" class="navbar-item">Home</a>
+          <a href="./pages/explorer.html" class="navbar-item">Explorer</a>
+          <a href="./pages/budget.html" class="navbar-item">Budget Planner</a>
+          <a href="./pages/generator.html" class="navbar-item"
+            >Trip Generator</a
+          >
+          <a href="./pages/mood.html" class="navbar-item">Travel Mood</a>
+          <a href="./pages/feedback.html" class="navbar-item"
+            >Feedback & Support</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="section">
+        <div class="container hero">
+          <div class="hero-text">
+            <span class="hero-tag">Travel Planning App</span>
+            <h1 class="hero-title">Your Next Adventure Starts Here.</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Explore destinations, plan your budget, get a random trip suggestion,
+              and track where you've been — all in one place.
+            </p>
+
+            <!-- Auto-rotating Quotes Box -->
+            <div
+              class="quote-slider-container"
+              id="quote-slider"
+              aria-live="polite"
+            >
+              <p class="quote-text">"Loading inspiration..."</p>
+              <p class="quote-author">- Loading</p>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="./pages/explorer.html" class="btn btn-primary">Start Exploring</a>
+              <a href="./pages/budget.html" class="btn btn-outline">Calculate Budget</a>
+            </div>
+          </div>
+
+          <div class="hero-img-wrap">
+            <img
+              src="assets/hero.jpg"
+              alt="Beautiful lakeside landscape"
+              class="hero-img"
+            />
+            <div class="hero-img-overlay">
+              <div class="hero-img-overlay-text">
+                <h4>Ready to wander?</h4>
+                <p>Explore curated locations globally.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destination of the Day Section -->
+      <section class="section section-bg-alt">
+        <div class="container">
+          <div class="section-title-wrap reveal">
+            <span class="section-subtitle">Today's Spotlight</span>
+            <h2 class="section-title">Destination of the Day</h2>
+          </div>
+
+          <!-- Loaded by JS based on date -->
+          <div id="dod-container">
+            <div class="dod-card">
+              <img src="assets/placeholder.jpg" alt="Destination of the day" class="dod-img" onerror="this.src='assets/placeholder.jpg'" id="dod-img">
+              <div class="dod-content">
+                <span class="dod-badge"> Destination of the Day</span>
+                <h3 class="dod-title" id="dod-title">Destination, Country</h3>
+                <div class="dod-meta">
+                  <span id="dod-continent">Continent</span>
+                  <span id="dod-type">TYPE</span>
+                  <span id="dod-budget">BUDGET</span>
+                </div>
+                <p class="dod-desc" id="dod-desc">Description</p>
+                <div style="margin-top: 14px;">
+                  <a href="#" id="dod-link" class="btn btn-primary">Explore Destination →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore Features Section -->
+      <section class="section">
+        <div class="container">
+          <div class="section-title-wrap reveal">
+            <span class="section-subtitle">Planning Suite</span>
+            <h2 class="section-title">What TravelNest Can Do</h2>
+          </div>
+
+          <div class="features-grid">
+            <!-- Card 1 -->
+            <div class="feature-card reveal">
+              <div class="feature-icon-box feat-blue" style="display:flex;align-items:center;justify-content:center;">
+                <img src="assets/icons/explorer.png" alt="Explorer Icon" style="width:24px;height:24px;object-fit:contain;">
+              </div>
+              <h3>Destination Explorer</h3>
+              <p>Browse travel locations filtered by continent or search. View attractions, costs, local food and workouts.</p>
+              <a href="./pages/explorer.html" class="feature-link">Explore →</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-card reveal">
+              <div class="feature-icon-box feat-teal" style="display:flex;align-items:center;justify-content:center;">
+                <img src="assets/icons/budget.png" alt="Budget Icon" style="width:24px;height:24px;object-fit:contain;">
+              </div>
+              <h3>Trip Budget Planner</h3>
+              <p>Enter your days and daily budget to estimate your total trip cost. Save plans and compare budget tiers.</p>
+              <a href="./pages/budget.html" class="feature-link">Plan Budget →</a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-card reveal">
+              <div class="feature-icon-box feat-coral" style="display:flex;align-items:center;justify-content:center;">
+                <img src="assets/icons/generator.png" alt="Generator Icon" style="width:24px;height:24px;object-fit:contain;">
+              </div>
+              <h3>Random Trip Generator</h3>
+              <p>Choose your travel vibe and budget level. Hit the button and get a random destination suggestion.</p>
+              <a href="./pages/generator.html" class="feature-link">Surprise Me →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-logo-desc">
+            <span class="footer-logo">TravelNest</span>
+            <p class="footer-desc">
+              TravelNest is a multi-page web app built for the COMP40053 module assignment.
+              It covers destination exploration, budget planning, trip generation and travel tracking.
+            </p>
+          </div>
+
+          <div class="footer-links-wrap">
+            <h3 class="footer-links-title">Quick Links</h3>
+            <ul class="footer-links-list">
+              <li><a href="./index.html" class="footer-link">Home</a></li>
+              <li>
+                <a href="./pages/explorer.html" class="footer-link"
+                  >Destination Explorer</a
+                >
+              </li>
+              <li>
+                <a href="./pages/budget.html" class="footer-link"
+                  >Trip Budget Planner</a
+                >
+              </li>
+              <li>
+                <a href="./pages/generator.html" class="footer-link"
+                  >Trip Generator</a
+                >
+              </li>
+              <li>
+                <a href="./pages/mood.html" class="footer-link">Travel Mood</a>
+              </li>
+              <li>
+                <a href="./pages/feedback.html" class="footer-link"
+                  >Feedback Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-newsletter-wrap">
+            <h3 class="footer-links-title">Travel Inspiration</h3>
+            <p class="footer-desc" style="margin-bottom: 8px">
+              Subscribe to receive handpicked travel inspiration and daily spot
+              highlights.
+            </p>
+            <form class="footer-newsletter-form" id="newsletter-form">
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                class="footer-newsletter-input"
+                required
+                id="newsletter-email"
+              />
+              <button type="submit" class="btn btn-primary btn-sm">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 TravelNest. All Rights Reserved. Built for COMP40053
+            Assignment 3.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Core Javascript imports -->
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/home.js"></script>
+  </body>
+</html>
